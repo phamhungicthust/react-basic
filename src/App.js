@@ -1,25 +1,25 @@
-import logo from './logo.svg';
+import Content from "./Content";
 import './App.css';
+import { useContext } from 'react'
+import { ThemeContext } from "./ThemeContext";
+
+// Context
+// Component A => component B => component C => ....=> component Y
+
+// useContent   component A => component Y
+// 1. Create context
+// 2. Provider
+// 3. Consumer
 
 function App() {
+  const context = useContext(ThemeContext)
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+      <div>
+        <button onClick={context.toggleTheme}>Toggle theme</button>
+        <Content/>
+      </div>
+  );  
 }
 
 export default App;
